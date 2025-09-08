@@ -1,0 +1,147 @@
+import { useState, useEffect } from 'react';
+import { SearchFiltersComponent } from '../components/SearchFilters';
+import { PropertyCard } from '../components/PropertyCard';
+import { Property, SearchFilters } from '../types';
+import { motion } from 'framer-motion';
+import { Home as HomeIcon, Search } from 'lucide-react';
+
+export function Home() {
+  const [properties, setProperties] = useState<Property[]>([]);
+  const [filteredProperties, setFilteredProperties] = useState<Property[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [filters, setFilters] = useState<SearchFilters>({
+    city: '',
+    minRent: 0,
+    maxRent: 10000,
+    beds: 0,
+    baths: 0,
+  });
+
+  useEffect(() => {
+    // Load properties from local JSON
+    fetch('/data/properties.json')
+      .then((response) => response.json())
+      .then((data: Property[]) => {
+        setProperties(data);
+        setFilteredProperties(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error('Error loading properties:', error);
+        setLoading(false);
+      });
+  }, []);
+
+  const handleSearch = () => {
+    const filtered = properties.filter((property) => {
+      const matchesCity = !filters.city || property.city === filters.city;
+      const matchesRent = property.rent >= filters.minRent && property.rent <= filters.maxRent;
+      const matchesBeds = filters.beds === 0 || property.beds >= filters.beds;
+      const matchesBaths = filters.baths === 0 || property.baths >= filters.baths;
+
+      return matchesCity && matchesRent && matchesBeds && matchesBaths;
+    });
+
+    setFilteredProperties(filtered);
+  };
+
+  useEffect(() => {
+    handleSearch();
+  }, [properties]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading properties...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-blue-600 to-purple-700 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div className="text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <HomeIcon className="h-16 w-16 mx-auto mb-6 text-blue-200" />
+              <h1 className="text-4xl sm:text-6xl font-bold mb-6">
+                Find Your Perfect
+                <span className="block text-yellow-400">Rental Home</span>
+              </h1>
+              <p className="text-xl sm:text-2xl text-blue-100 max-w-3xl mx-auto">
+                Discover amazing rental properties in top cities across the country. 
+                Your dream home is just a search away.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Search and Results */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <SearchFiltersComponent
+          filters={filters}
+          onFiltersChange={setFilters}
+          onSearch={handleSearch}
+        />
+
+        {/* Results Header */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center">
+            <Search className="h-5 w-5 text-gray-400 mr-2" />
+            <h2 className="text-2xl font-bold text-gray-900">
+              {filteredProperties.length} Properties Found
+            </h2>
+          </div>
+        </div>
+
+        {/* Property Grid */}
+        {filteredProperties.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProperties.map((property, index) => (
+              <PropertyCard key={property.id} property={property} index={index} />
+            ))}
+          </div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="text-center py-16"
+          >
+            <Search className="h-24 w-24 text-gray-300 mx-auto mb-6" />
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">No Properties Found</h3>
+            <p className="text-gray-600 max-w-md mx-auto mb-8">
+              Try adjusting your search filters to find more rental properties.
+            </p>
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.05 }}
+              onClick={() => {
+                setFilters({
+                  city: '',
+                  minRent: 0,
+                  maxRent: 10000,
+                  beds: 0,
+                  baths: 0,
+                });
+                handleSearch();
+              }}
+              className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-all duration-200 font-medium shadow-md hover:shadow-lg"
+            >
+              Reset Filters
+            </motion.button>
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+}
