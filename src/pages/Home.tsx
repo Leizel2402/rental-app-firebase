@@ -61,7 +61,7 @@ export function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-blue-600 to-purple-700 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
@@ -71,7 +71,9 @@ export function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <HomeIcon className="h-16 w-16 mx-auto mb-6 text-blue-200" />
+              <div className="bg-white/20 backdrop-blur-md p-4 rounded-2xl inline-block mb-6">
+                <HomeIcon className="h-16 w-16 text-white" />
+              </div>
               <h1 className="text-4xl sm:text-6xl font-bold mb-6">
                 Find Your Perfect
                 <span className="block text-yellow-400">Rental Home</span>
@@ -96,7 +98,9 @@ export function Home() {
         {/* Results Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center">
-            <Search className="h-5 w-5 text-gray-400 mr-2" />
+            <div className="bg-blue-100 p-2 rounded-lg mr-3">
+              <Search className="h-5 w-5 text-blue-600" />
+            </div>
             <h2 className="text-2xl font-bold text-gray-900">
               {filteredProperties.length} Properties Found
             </h2>
@@ -117,7 +121,10 @@ export function Home() {
             transition={{ duration: 0.5 }}
             className="text-center py-16"
           >
-            <Search className="h-24 w-24 text-gray-300 mx-auto mb-6" />
+            <div className="bg-white rounded-3xl shadow-xl p-12 max-w-md mx-auto">
+              <div className="bg-gray-100 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
+                <Search className="h-12 w-12 text-gray-400" />
+              </div>
             <h3 className="text-2xl font-bold text-gray-900 mb-4">No Properties Found</h3>
             <p className="text-gray-600 max-w-md mx-auto mb-8">
               Try adjusting your search filters to find more rental properties.
@@ -135,10 +142,11 @@ export function Home() {
                 });
                 handleSearch();
               }}
-              className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-all duration-200 font-medium shadow-md hover:shadow-lg"
+              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold shadow-lg hover:shadow-xl"
             >
               Reset Filters
             </motion.button>
+            </div>
           </motion.div>
         )}
       </div>

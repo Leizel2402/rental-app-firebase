@@ -32,15 +32,17 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+    <div className="bg-white/80 backdrop-blur-md rounded-2xl shadow-xl p-6 mb-8 border border-white/20">
       {/* Search Bar */}
       <div className="flex flex-col sm:flex-row gap-4 mb-4">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 bg-blue-50 p-1 rounded-lg">
+            <Search className="h-4 w-4 text-blue-600" />
+          </div>
           <select
             value={filters.city}
             onChange={(e) => handleFilterChange('city', e.target.value)}
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm"
           >
             {cities.map((city) => (
               <option key={city} value={city === 'All Cities' ? '' : city}>
@@ -55,7 +57,7 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center px-4 py-3 text-gray-600 bg-gray-100 rounded-md hover:bg-gray-200 transition-all duration-200 shadow-md hover:shadow-lg"
+            className="flex items-center px-6 py-3 text-gray-600 bg-white/70 backdrop-blur-sm rounded-xl hover:bg-white transition-all duration-200 shadow-lg hover:shadow-xl border border-gray-200"
           >
             <Filter className="h-5 w-5 mr-2" />
             Filters
@@ -65,7 +67,7 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.95 }}
             onClick={onSearch}
-            className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-all duration-200 font-medium shadow-md hover:shadow-lg"
+            className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold shadow-lg hover:shadow-xl"
           >
             Search
           </motion.button>
@@ -80,7 +82,7 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="border-t border-gray-200 pt-4 overflow-hidden"
+            className="border-t border-gray-200/50 pt-6 overflow-hidden"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Price Range */}
@@ -93,7 +95,7 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
                   value={filters.minRent || ''}
                   onChange={(e) => handleFilterChange('minRent', parseInt(e.target.value) || 0)}
                   placeholder="$0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm"
                 />
               </div>
               
@@ -106,7 +108,7 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
                   value={filters.maxRent === 10000 ? '' : filters.maxRent}
                   onChange={(e) => handleFilterChange('maxRent', parseInt(e.target.value) || 10000)}
                   placeholder="$10,000"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm"
                 />
               </div>
 
@@ -118,7 +120,7 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
                 <select
                   value={filters.beds}
                   onChange={(e) => handleFilterChange('beds', parseInt(e.target.value))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm"
                 >
                   <option value={0}>Any</option>
                   <option value={1}>1+</option>
@@ -135,7 +137,7 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
                 <select
                   value={filters.baths}
                   onChange={(e) => handleFilterChange('baths', parseInt(e.target.value))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm"
                 >
                   <option value={0}>Any</option>
                   <option value={1}>1+</option>
@@ -145,12 +147,12 @@ export function SearchFiltersComponent({ filters, onFiltersChange, onSearch }: S
               </div>
             </div>
 
-            <div className="flex justify-end mt-4">
+            <div className="flex justify-end mt-6">
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={clearFilters}
-                className="flex items-center px-4 py-2 text-gray-600 bg-gray-100 rounded-md hover:bg-gray-200 transition-all duration-200 shadow-md hover:shadow-lg"
+                className="flex items-center px-6 py-3 text-gray-600 bg-white/70 backdrop-blur-sm rounded-xl hover:bg-white transition-all duration-200 shadow-lg hover:shadow-xl border border-gray-200"
               >
                 <X className="h-4 w-4 mr-2" />
                 Clear Filters

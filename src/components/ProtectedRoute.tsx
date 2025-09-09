@@ -12,7 +12,10 @@ export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) 
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
       </div>
     );
   }
@@ -29,6 +32,8 @@ export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) 
     } else if (user.role === 'owner') {
       return <Navigate to="/dashboard" replace />;
     }
+    // Fallback redirect
+    return <Navigate to="/" replace />;
   }
  
   return <>{children}</>;
