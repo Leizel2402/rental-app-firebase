@@ -11,13 +11,31 @@ import { motion } from "framer-motion";
 import { FileText, Check, AlertCircle, User, Home } from "lucide-react";
 
 const applicationSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z
+    .string()
+    .min(2, "Name must be at least 2 characters")
+    .regex(/^[a-zA-Z\s]+$/, "Name can only contain letters and spaces"),
+
   email: z.string().email("Please enter a valid email"),
-  phone: z.string().min(10, "Please enter a valid phone number"),
-  income: z.number().min(1, "Monthly income is required"),
-  move_in_date: z.string().min(1, "Move-in date is required"),
+
+  phone: z
+    .string()
+    .regex(/^\+?[0-9]{10}$/, "Please enter a valid phone number"),
+
+  income: z
+    .number()
+    .min(100, "Income must be at least 100")
+    .max(1000000, "Income cannot exceed 1,000,000"),
+
+  move_in_date: z
+    .string()
+    .refine((val) => new Date(val) >= new Date(), {
+      message: "Move-in date must be today or in the future",
+    }),
+
   property_id: z.string().min(1, "Property selection is required"),
-  notes: z.string().optional(),
+
+  notes: z.string().max(500, "Notes cannot exceed 500 characters").optional(),
 });
 
 type ApplicationForm = z.infer<typeof applicationSchema>;
@@ -34,8 +52,8 @@ export function Apply() {
 
   // Redirect owners to dashboard
   useEffect(() => {
-    if (user && user.role === 'owner') {
-      navigate('/dashboard', { replace: true });
+    if (user && user.role === "owner") {
+      navigate("/dashboard", { replace: true });
       return;
     }
   }, [user, navigate]);

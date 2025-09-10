@@ -10,7 +10,7 @@
     "sqft": 1200,
     "image": "https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=800",
     "description": "Stunning modern loft in the heart of downtown with city views.",
-    "amenities": ["Gym", "Pool", "Parking", "Pet Friendly"],
+    "amenities": ["Gym", "Pool", "Parking", "Pet Friendly","Clubhouse","Rooftop"],
     "available": true
   },
   {
@@ -52,7 +52,7 @@
     "sqft": 1100,
     "image": "https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800",
     "description": "Wake up to ocean views every day in this beautiful beachfront condo.",
-    "amenities": ["Beach Access", "Pool", "Balcony", "Ocean Views"],
+    "amenities": ["Beach Access", "Pool", "Balcony", "Ocean Views","WiFi","Air Conditioning"],
     "available": true
   },
   {
@@ -67,7 +67,7 @@
     "image": "https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=800",
     "description": "Charming historic townhouse with modern updates and period details.",
     "amenities": ["Fireplace", "Hardwood Floors", "Historic District"],
-    "available": true
+    "available": false
   },
   {
     "id": "6",

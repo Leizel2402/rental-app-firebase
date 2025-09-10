@@ -32,6 +32,7 @@ export interface SearchFilters {
   maxRent: number;
   beds: number;
   baths: number;
+  keyword?: string;
 }
  
 export interface User {

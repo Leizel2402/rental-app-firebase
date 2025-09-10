@@ -5,6 +5,8 @@ import { Home } from './pages/Home';
 import { SignIn } from './pages/SignIn';
 import { SignUp } from './pages/SignUp';
 import { Apply } from './pages/Apply';
+import { MyApplications } from './pages/MyApplications';
+import { UserPortal } from './pages/UserPortal';
  
 function App() {
   return (
@@ -22,6 +24,23 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/my-applications"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <MyApplications />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/portal"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <UserPortal />
+              </ProtectedRoute>
+            }
+          />
+         
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

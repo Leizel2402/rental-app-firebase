@@ -2,6 +2,8 @@ import { Property } from '../types';
 import { Bed, Bath, Square, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { useAuth } from '../hooks/useAuth';
 
 interface PropertyCardProps {
   property: Property;
@@ -9,6 +11,12 @@ interface PropertyCardProps {
 }
 
 export function PropertyCard({ property, index }: PropertyCardProps) {
+    const { user } = useAuth();
+
+   const [showAllAmenities, setShowAllAmenities] = useState(false);
+   const displayedAmenities = showAllAmenities
+    ? property.amenities
+    : property.amenities.slice(0, 3);
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -80,23 +88,37 @@ export function PropertyCard({ property, index }: PropertyCardProps) {
         </div>
 
         {/* Amenities */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {property.amenities.slice(0, 3).map((amenity) => (
-            <span
-              key={amenity}
-              className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-blue-100 to-purple-100 text-blue-800 border border-blue-200"
-            >
-              {amenity}
-            </span>
-          ))}
-          {property.amenities.length > 3 && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-              +{property.amenities.length - 3} more
-            </span>
-          )}
-        </div>
+         <div className="flex flex-wrap gap-2 mb-4">
+        {displayedAmenities.map((amenity) => (
+          <span
+            key={amenity}
+            className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-blue-100 to-purple-100 text-blue-800 border border-blue-200"
+          >
+            {amenity}
+          </span>
+        ))}
+
+        {property.amenities.length > 3 && !showAllAmenities && (
+          <button
+            onClick={() => setShowAllAmenities(true)}
+            className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
+          >
+            +{property.amenities.length - 3} more
+          </button>
+        )}
+
+        {showAllAmenities && property.amenities.length > 3 && (
+          <button
+            onClick={() => setShowAllAmenities(false)}
+            className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
+          >
+            Show less
+          </button>
+        )}
+      </div>
 
         {/* Apply button (disable if unavailable) */}
+        {user?.role !== "owner" ? (
         <Link to={property.available ? `/apply?property=${property.id}` : '#'}>
           <motion.button
             whileTap={{ scale: property.available ? 0.98 : 1 }}
@@ -110,6 +132,7 @@ export function PropertyCard({ property, index }: PropertyCardProps) {
             {property.available ? 'Apply Now' : 'Not Available'}
           </motion.button>
         </Link>
+        ) : (null)}
       </div>
     </motion.div>
   );
