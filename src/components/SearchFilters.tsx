@@ -18,14 +18,86 @@ export function SearchFiltersComponent({
   const [searchTerm, setSearchTerm] = useState("");
 
   const cities = [
-    "San Francisco","Austin","New York","Miami","Boston","Seattle", "Los Angeles","Chicago","Denver",
-    "Atlanta","Portland","Dallas","Houston","Philadelphia","Washington D.C.","San Diego","Aspen","Orlando",
-    "Nashville","Charlotte","Minneapolis","Raleigh","Salt Lake City","Phoenix","Ann Arbor","Tampa","Sacramento",
-    "San Jose","Columbus","Cleveland","Pittsburgh","Richmond","Louisville","Indianapolis","Kansas City","Cincinnati",
-    "Milwaukee","St. Louis","Jacksonville","Memphis","Oklahoma City","New Orleans","Albuquerque","Buffalo","Birmingham",
-    "Des Moines","Fresno","Greensboro","Huntsville","Little Rock","Omaha","Reno","Spokane","Wichita","Tulsa","Anchorage",
-    "Boise","Charleston","Chattanooga","Durham","Eugene","Fayetteville","Fort Collins","Gainesville","Harrisburg","Irvine","Jersey City",
-    "Knoxville","Lafayette","Lansing","Madison","Naples","Pensacola","Quincy","Rochester","Salem","Tallahassee","Ventura","Wilmington","Yuma",
+    "San Francisco",
+    "Austin",
+    "New York",
+    "Miami",
+    "Boston",
+    "Seattle",
+    "Los Angeles",
+    "Chicago",
+    "Denver",
+    "Atlanta",
+    "Portland",
+    "Dallas",
+    "Houston",
+    "Philadelphia",
+    "Washington D.C.",
+    "San Diego",
+    "Aspen",
+    "Orlando",
+    "Nashville",
+    "Charlotte",
+    "Minneapolis",
+    "Raleigh",
+    "Salt Lake City",
+    "Phoenix",
+    "Ann Arbor",
+    "Tampa",
+    "Sacramento",
+    "San Jose",
+    "Columbus",
+    "Cleveland",
+    "Pittsburgh",
+    "Richmond",
+    "Louisville",
+    "Indianapolis",
+    "Kansas City",
+    "Cincinnati",
+    "Milwaukee",
+    "St. Louis",
+    "Jacksonville",
+    "Memphis",
+    "Oklahoma City",
+    "New Orleans",
+    "Albuquerque",
+    "Buffalo",
+    "Birmingham",
+    "Des Moines",
+    "Fresno",
+    "Greensboro",
+    "Huntsville",
+    "Little Rock",
+    "Omaha",
+    "Reno",
+    "Spokane",
+    "Wichita",
+    "Tulsa",
+    "Anchorage",
+    "Boise",
+    "Charleston",
+    "Chattanooga",
+    "Durham",
+    "Eugene",
+    "Fayetteville",
+    "Fort Collins",
+    "Gainesville",
+    "Harrisburg",
+    "Irvine",
+    "Jersey City",
+    "Knoxville",
+    "Lafayette",
+    "Lansing",
+    "Madison",
+    "Naples",
+    "Pensacola",
+    "Quincy",
+    "Rochester",
+    "Salem",
+    "Tallahassee",
+    "Ventura",
+    "Wilmington",
+    "Yuma",
   ];
 
   const handleFilterChange = (
@@ -55,13 +127,15 @@ export function SearchFiltersComponent({
 
   const clearFilters = () => {
     setSearchTerm("");
-    onFiltersChange({
+    const resetFilters: SearchFilters = {
       city: "",
       minRent: 0,
       maxRent: 10000,
       beds: 0,
       baths: 0,
-    });
+    };
+    onFiltersChange(resetFilters);
+    onSearch(resetFilters); // 👈 trigger search with reset filters
   };
 
   const handleSearch = () => {
@@ -90,7 +164,12 @@ export function SearchFiltersComponent({
           />
           {searchTerm && (
             <button
-              onClick={() => handleSearchTermChange("")}
+              onClick={() => {
+                handleSearchTermChange("");
+                const resetFilters = { ...filters, keyword: "", city: "" };
+                onFiltersChange(resetFilters);
+                onSearch(resetFilters); // 👈 trigger search after clearing
+              }}
               className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
             >
               <X className="h-5 w-5" />
