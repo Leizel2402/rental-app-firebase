@@ -47,7 +47,7 @@ export function SignUp() {
     try {
       await signUp(email, password, role);
       // Redirect to sign-in page after successful signup
-      navigate('/signin', { replace: true });
+      navigate('/', { replace: true });
     } catch (error: any) {
       setError(error.message);
     } finally {
