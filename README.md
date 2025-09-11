@@ -155,3 +155,66 @@ All required features have been implemented:
   user_id: string;
 }
 ```
+
+🚀 **Deployment on Vercel**
+
+Follow these steps to deploy Rent My Place on Vercel
+:
+
+1. Push Code to GitHub
+
+Make sure your project is committed and pushed to a GitHub repository.
+
+2. Create Vercel Account
+
+Go to Vercel
+ and sign up (you can log in with GitHub).
+
+3. Import Project
+
+Click New Project → Import Git Repository
+
+Select your rent-my-place repo.
+
+4. Configure Project
+
+Framework preset: Vite (React + TypeScript)
+
+Root directory: project root (/)
+
+Build command:
+
+npm run build
+
+
+Output directory:
+
+dist
+
+5. Add Environment Variables
+
+In Vercel Dashboard → Project → Settings → Environment Variables, add all the Firebase keys from your .env file:
+
+VITE_FIREBASE_API_KEY=your-api-key
+VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your-project-id
+VITE_FIREBASE_STORAGE_BUCKET=your-project.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=123456789
+VITE_FIREBASE_APP_ID=1:123456789:web:abcdef123456
+
+
+⚠️ Important: Use the VITE_ prefix because Vite only exposes env variables starting with VITE_.
+
+6. Deploy 🚀
+
+Click Deploy.
+
+Vercel will build and deploy your app.
+
+Once done, you’ll get a live URL like:
+
+https://rent-my-place.vercel.app
+
+7. (Optional) Custom Domain
+
+In Vercel Dashboard → Domains, add your custom domain if you have one.
