@@ -46,7 +46,8 @@ export function SignUp() {
 
     try {
       await signUp(email, password, role);
-      // Navigation will be handled by useEffect above
+      // Redirect to sign-in page after successful signup
+      navigate('/signin', { replace: true });
     } catch (error: any) {
       setError(error.message);
     } finally {

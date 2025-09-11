@@ -32,18 +32,32 @@ export function Home() {
       });
   }, []);
 
-  const handleSearch = () => {
-    const filtered = properties.filter((property) => {
-      const matchesCity = !filters.city || property.city === filters.city;
-      const matchesRent = property.rent >= filters.minRent && property.rent <= filters.maxRent;
-      const matchesBeds = filters.beds === 0 || property.beds >= filters.beds;
-      const matchesBaths = filters.baths === 0 || property.baths >= filters.baths;
+ const handleSearch = (activeFilters: SearchFilters = filters) => {
+  const filtered = properties.filter((property) => {
+    const keyword = activeFilters.keyword?.toLowerCase() || "";
 
-      return matchesCity && matchesRent && matchesBeds && matchesBaths;
-    });
+    const matchesKeyword =
+      !keyword ||
+      property.city.toLowerCase().includes(keyword) ||
+      property.state.toLowerCase().includes(keyword) ||
+      property.title.toLowerCase().includes(keyword) ||
+      property.description.toLowerCase().includes(keyword);
 
-    setFilteredProperties(filtered);
-  };
+    const matchesRent =
+      property.rent >= activeFilters.minRent &&
+      property.rent <= activeFilters.maxRent;
+
+    const matchesBeds =
+      activeFilters.beds === 0 || property.beds >= activeFilters.beds;
+    const matchesBaths =
+      activeFilters.baths === 0 || property.baths >= activeFilters.baths;
+
+    return matchesKeyword && matchesRent && matchesBeds && matchesBaths;
+  });
+
+  setFilteredProperties(filtered);
+};
+
 
   useEffect(() => {
     handleSearch();

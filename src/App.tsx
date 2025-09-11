@@ -5,6 +5,7 @@ import { Home } from './pages/Home';
 import { SignIn } from './pages/SignIn';
 import { SignUp } from './pages/SignUp';
 import { Apply } from './pages/Apply';
+import { Dashboard } from './pages/Dashboard';
 import { MyApplications } from './pages/MyApplications';
 import { UserPortal } from './pages/UserPortal';
  
@@ -19,7 +20,7 @@ function App() {
           <Route
             path="/apply"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRole="user">
                 <Apply />
               </ProtectedRoute>
             }
@@ -40,7 +41,14 @@ function App() {
               </ProtectedRoute>
             }
           />
-         
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute requiredRole="owner">
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { collection, query, where, orderBy, getDocs } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useAuth } from "../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 import { Application, Property } from "../types";
 import { motion } from "framer-motion";
 import { FileText, Calendar, DollarSign, MapPin, Clock } from "lucide-react";
@@ -11,6 +12,7 @@ export function MyApplications() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const loadApplications = async () => {
@@ -205,7 +207,7 @@ export function MyApplications() {
                 You haven't submitted any rental applications yet. Start browsing properties to find your perfect home!
               </p>
               <motion.a
-                href="/"
+                onClick={() => navigate("/")}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-semibold shadow-lg hover:shadow-xl"

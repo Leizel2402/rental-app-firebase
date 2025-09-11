@@ -1,7 +1,7 @@
 import { Property } from '../types';
 import { Bed, Bath, Square, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 
@@ -12,6 +12,7 @@ interface PropertyCardProps {
 
 export function PropertyCard({ property, index }: PropertyCardProps) {
     const { user } = useAuth();
+    const navigate = useNavigate();
 
    const [showAllAmenities, setShowAllAmenities] = useState(false);
    const displayedAmenities = showAllAmenities
@@ -119,9 +120,9 @@ export function PropertyCard({ property, index }: PropertyCardProps) {
 
         {/* Apply button (disable if unavailable) */}
         {user?.role !== "owner" ? (
-        <Link to={property.available ? `/apply?property=${property.id}` : '#'}>
           <motion.button
             whileTap={{ scale: property.available ? 0.98 : 1 }}
+            onClick={() => property.available && navigate(`/apply?property=${property.id}`)}
             disabled={!property.available}
             className={`w-full py-3 px-4 rounded-xl font-semibold shadow-lg transition-all duration-200 ${
               property.available
@@ -131,7 +132,6 @@ export function PropertyCard({ property, index }: PropertyCardProps) {
           >
             {property.available ? 'Apply Now' : 'Not Available'}
           </motion.button>
-        </Link>
         ) : (null)}
       </div>
     </motion.div>

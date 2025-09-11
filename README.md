@@ -45,7 +45,7 @@ All required features have been implemented:
 - Search bar with filters: City, Price range, Beds/baths
 - Results list with image, price, key facts
 - Enter/exit animations for cards, hover/tap micro-interactions
-- **Data Source**: Option A - Using seed JSON data (6 sample properties)
+- **Data Source**: Option A - Using seed JSON data (18 sample properties)
 
 ### 2. Auth + Protected Routes ✅
 - Sign-in / Sign-up pages with form validation
@@ -62,7 +62,7 @@ All required features have been implemented:
 ### 4. Owner/Leasing Dashboard (Authenticated) ✅
 - Summary cards: Applications (today/7d/30d), Total properties
 - Charts: Applications per day (last 14 days), Average rent by city
-- Applications table with search functionality
+- Applications table with search functionality and Pagination
 - Top properties by application count
 - **Charts**: Using Recharts library
 

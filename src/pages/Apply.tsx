@@ -27,11 +27,9 @@ const applicationSchema = z.object({
     .min(100, "Income must be at least 100")
     .max(1000000, "Income cannot exceed 1,000,000"),
 
-  move_in_date: z
-    .string()
-    .refine((val) => new Date(val) >= new Date(), {
-      message: "Move-in date must be today or in the future",
-    }),
+  move_in_date: z.string().refine((val) => new Date(val) >= new Date(), {
+    message: "Move-in date must be today or in the future",
+  }),
 
   property_id: z.string().min(1, "Property selection is required"),
 
@@ -50,13 +48,29 @@ export function Apply() {
 
   const selectedPropertyId = searchParams.get("property");
 
-  // Redirect owners to dashboard
+  // Redirect owners to dashboard immediately
   useEffect(() => {
-    if (user && user.role === "owner") {
+    if (user?.role === "owner") {
       navigate("/dashboard", { replace: true });
       return;
     }
+    // if (!user) {
+    //   navigate("/signin", { replace: true });
+    //   return;
+    // }
   }, [user, navigate]);
+
+  // Don't render anything if user is owner or not authenticated
+  // if (!user || user.role === "owner") {
+  //   return (
+  //     <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+  //       <div className="text-center">
+  //         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
+  //         <p className="text-gray-600">Redirecting...</p>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   const {
     register,
@@ -112,7 +126,7 @@ export function Apply() {
 
       // Redirect to dashboard after 3 seconds
       setTimeout(() => {
-        navigate("/dashboard");
+        navigate("/my-applications");
       }, 3000);
     } catch (error) {
       console.error("Error submitting application:", error);
@@ -143,7 +157,7 @@ export function Apply() {
           </h2>
           <p className="text-gray-600 mb-6">
             Your rental application has been successfully submitted. You'll be
-            redirected to the dashboard shortly.
+            redirected to your applications shortly.
           </p>
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600 mx-auto"></div>
         </motion.div>

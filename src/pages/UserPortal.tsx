@@ -4,17 +4,20 @@ import { db } from "../lib/firebase";
 import { useAuth } from "../hooks/useAuth";
 import { Application, Property } from "../types";
 import { motion } from "framer-motion";
-import { 
-  User, 
-  FileText, 
-  Home, 
+import {
+  User,
+  FileText,
+  Home,
   DollarSign,
   TrendingUp,
   Clock,
-  CheckCircle
+  CheckCircle,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export function UserPortal() {
+  const navigate = useNavigate();
+
   const [applications, setApplications] = useState<Application[]>([]);
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +41,9 @@ export function UserPortal() {
           return {
             id: doc.id,
             ...data,
-            created_at: data.created_at?.toDate ? data.created_at.toDate() : new Date(),
+            created_at: data.created_at?.toDate
+              ? data.created_at.toDate()
+              : new Date(),
           };
         }) as Application[];
 
@@ -66,14 +71,21 @@ export function UserPortal() {
 
   // Calculate stats
   const totalApplications = applications.length;
-  const recentApplications = applications.filter(app => {
-    const daysDiff = (new Date().getTime() - app.created_at.getTime()) / (1000 * 3600 * 24);
+  const recentApplications = applications.filter((app) => {
+    const daysDiff =
+      (new Date().getTime() - app.created_at.getTime()) / (1000 * 3600 * 24);
     return daysDiff <= 30;
   }).length;
 
-  const avgRentApplied = applications.length > 0 
-    ? Math.round(applications.reduce((sum, app) => sum + (app.property?.rent || 0), 0) / applications.length)
-    : 0;
+  const avgRentApplied =
+    applications.length > 0
+      ? Math.round(
+          applications.reduce(
+            (sum, app) => sum + (app.property?.rent || 0),
+            0
+          ) / applications.length
+        )
+      : 0;
 
   if (loading) {
     return (
@@ -105,9 +117,7 @@ export function UserPortal() {
                 <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                   Welcome back!
                 </h1>
-                <p className="text-gray-600 text-xl mt-2">
-                  {user?.email}
-                </p>
+                <p className="text-gray-600 text-xl mt-2">{user?.email}</p>
                 <div className="flex items-center mt-2">
                   <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
                     Tenant Account
@@ -131,8 +141,12 @@ export function UserPortal() {
                 <FileText className="h-8 w-8 text-blue-600" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Total Applications</p>
-                <p className="text-3xl font-bold text-gray-900">{totalApplications}</p>
+                <p className="text-sm font-medium text-gray-600">
+                  Total Applications
+                </p>
+                <p className="text-3xl font-bold text-gray-900">
+                  {totalApplications}
+                </p>
               </div>
             </div>
           </motion.div>
@@ -149,7 +163,9 @@ export function UserPortal() {
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">This Month</p>
-                <p className="text-3xl font-bold text-gray-900">{recentApplications}</p>
+                <p className="text-3xl font-bold text-gray-900">
+                  {recentApplications}
+                </p>
               </div>
             </div>
           </motion.div>
@@ -165,9 +181,13 @@ export function UserPortal() {
                 <DollarSign className="h-8 w-8 text-purple-600" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Avg. Rent Applied</p>
+                <p className="text-sm font-medium text-gray-600">
+                  Avg. Rent Applied
+                </p>
                 <p className="text-3xl font-bold text-gray-900">
-                  {avgRentApplied > 0 ? `$${avgRentApplied.toLocaleString()}` : '$0'}
+                  {avgRentApplied > 0
+                    ? `$${avgRentApplied.toLocaleString()}`
+                    : "$0"}
                 </p>
               </div>
             </div>
@@ -181,23 +201,27 @@ export function UserPortal() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="bg-white rounded-2xl shadow-xl p-8 mb-8"
         >
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Quick Actions</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            Quick Actions
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <motion.a
-              href="/"
+              onClick={() => navigate("/")}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="flex items-center p-4 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl hover:from-blue-100 hover:to-blue-200 transition-all duration-200 group"
             >
               <Home className="h-8 w-8 text-blue-600 mr-4 group-hover:scale-110 transition-transform" />
               <div>
-                <h3 className="font-semibold text-gray-900">Browse Properties</h3>
+                <h3 className="font-semibold text-gray-900">
+                  Browse Properties
+                </h3>
                 <p className="text-sm text-gray-600">Find your next home</p>
               </div>
             </motion.a>
 
             <motion.a
-              href="/apply"
+              onClick={() => navigate("/apply")}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="flex items-center p-4 bg-gradient-to-r from-green-50 to-green-100 rounded-xl hover:from-green-100 hover:to-green-200 transition-all duration-200 group"
@@ -210,7 +234,7 @@ export function UserPortal() {
             </motion.a>
 
             <motion.a
-              href="/my-applications"
+              onClick={() => navigate("/my-applications")}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="flex items-center p-4 bg-gradient-to-r from-purple-50 to-purple-100 rounded-xl hover:from-purple-100 hover:to-purple-200 transition-all duration-200 group"
@@ -231,8 +255,10 @@ export function UserPortal() {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="bg-white rounded-2xl shadow-xl p-8"
         >
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Recent Applications</h2>
-          
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            Recent Applications
+          </h2>
+
           {applications.length > 0 ? (
             <div className="space-y-4">
               {applications.slice(0, 3).map((application, index) => (
@@ -251,10 +277,12 @@ export function UserPortal() {
                       {application.property?.title || "Property Application"}
                     </h3>
                     <p className="text-gray-600">
-                      {application.property?.city}, {application.property?.state}
+                      {application.property?.city},{" "}
+                      {application.property?.state}
                     </p>
                     <p className="text-sm text-gray-500">
-                      Applied on {new Date(application.created_at).toLocaleDateString()}
+                      Applied on{" "}
+                      {new Date(application.created_at).toLocaleDateString()}
                     </p>
                   </div>
                   <div className="text-right">
@@ -268,10 +296,10 @@ export function UserPortal() {
                   </div>
                 </motion.div>
               ))}
-              
+
               {applications.length > 3 && (
                 <motion.a
-                  href="/my-applications"
+                  onClick={() => navigate("/my-applications")}
                   whileHover={{ scale: 1.02 }}
                   className="block text-center py-3 text-blue-600 hover:text-blue-700 font-medium"
                 >
@@ -284,10 +312,14 @@ export function UserPortal() {
               <div className="bg-gray-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <FileText className="h-8 w-8 text-gray-400" />
               </div>
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No applications yet</h3>
-              <p className="text-gray-600 mb-4">Start browsing properties to submit your first application</p>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">
+                No applications yet
+              </h3>
+              <p className="text-gray-600 mb-4">
+                Start browsing properties to submit your first application
+              </p>
               <motion.a
-                href="/"
+                onClick={() => navigate("/")}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-medium shadow-lg hover:shadow-xl"

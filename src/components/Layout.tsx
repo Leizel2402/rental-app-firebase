@@ -22,18 +22,17 @@ export function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   // Redirect logged-in users away from auth pages
-  useEffect(() => {
-    if (
-      user &&
-      (location.pathname === "/signin" || location.pathname === "/signup")
-    ) {
-      if (user.role === "owner") {
-        navigate("/dashboard", { replace: true });
-      } else {
-        navigate("/", { replace: true });
-      }
+useEffect(() => {
+  if (!user) return;
+
+  // Only redirect if the current page is an auth page
+  if (location.pathname === "/signin" || location.pathname === "/signup") {
+    if (user.role === "owner") {
+      navigate("/dashboard", { replace: true });
     }
-  }, [user, location.pathname, navigate]);
+  }
+}, [user, location.pathname, navigate]);
+
   const handleLogout = async () => {
     try {
       await logout();
@@ -66,6 +65,7 @@ export function Layout({ children }: LayoutProps) {
                 </span>
               </Link>
               <nav className="hidden lg:flex items-center space-x-8">
+                {!user ? '':
                 <Link
                   to="/"
                   className={`text-sm font-medium transition-all duration-200 px-3 py-2 rounded-lg ${
@@ -75,13 +75,13 @@ export function Layout({ children }: LayoutProps) {
                   }`}
                 >
                   Home
-                </Link>
+                </Link>}
 
-                {/* Show Apply only for users with 'user' role */}
-                {user && user.role === "user" && (
+                {/* Show user-specific routes only for users with 'user' role */}
+                {user?.role === "user" && (
                   <>
-                    <Link
-                      to="/apply"
+                    <button
+                      onClick={() => navigate("/apply")}
                       className={`text-sm font-medium transition-all duration-200 px-3 py-2 rounded-lg ${
                         isActive("/apply")
                           ? "text-blue-600 bg-blue-50"
@@ -89,9 +89,9 @@ export function Layout({ children }: LayoutProps) {
                       }`}
                     >
                       Apply
-                    </Link>
-                    <Link
-                      to="/my-applications"
+                    </button>
+                    <button
+                      onClick={() => navigate("/my-applications")}
                       className={`text-sm font-medium transition-all duration-200 px-3 py-2 rounded-lg ${
                         isActive("/my-applications")
                           ? "text-blue-600 bg-blue-50"
@@ -99,9 +99,9 @@ export function Layout({ children }: LayoutProps) {
                       }`}
                     >
                       My Applications
-                    </Link>
-                    <Link
-                      to="/portal"
+                    </button>
+                    <button
+                      onClick={() => navigate("/portal")}
                       className={`text-sm font-medium transition-all duration-200 px-3 py-2 rounded-lg ${
                         isActive("/portal")
                           ? "text-blue-600 bg-blue-50"
@@ -109,14 +109,14 @@ export function Layout({ children }: LayoutProps) {
                       }`}
                     >
                       User Portal
-                    </Link>
+                    </button>
                   </>
                 )}
 
-                {/* Show Dashboard only for users with 'owner' role */}
-                {user && user.role === "owner" && (
-                  <Link
-                    to="/dashboard"
+                {/* Show owner-specific routes only for users with 'owner' role */}
+                {user?.role === "owner" && (
+                  <button
+                    onClick={() => navigate("/dashboard")}
                     className={`text-sm font-medium transition-all duration-200 px-3 py-2 rounded-lg ${
                       isActive("/dashboard")
                         ? "text-blue-600 bg-blue-50"
@@ -124,7 +124,7 @@ export function Layout({ children }: LayoutProps) {
                     }`}
                   >
                     Dashboard
-                  </Link>
+                  </button>
                 )}
               </nav>
               <div className="flex items-center space-x-4">
@@ -161,23 +161,23 @@ export function Layout({ children }: LayoutProps) {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      <Link
-                        to="/signin"
+                      <button
+                        onClick={() => navigate("/signin")}
                         className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors px-4 py-2 rounded-lg hover:bg-gray-50"
                       >
                         Sign In
-                      </Link>
+                      </button>
                     </motion.div>
                     <motion.div
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      <Link
-                        to="/signup"
+                      <button
+                        onClick={() => navigate("/signup")}
                         className="inline-flex items-center px-6 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-md hover:shadow-lg"
                       >
                         Sign Up
-                      </Link>
+                      </button>
                     </motion.div>
                   </div>
                 )}
@@ -221,10 +221,9 @@ export function Layout({ children }: LayoutProps) {
           {/* Menu Items */}
           <nav className="flex flex-col p-4 space-y-3">
             <motion.div whileTap={{ scale: 0.95 }}>
-              <Link
-                to="/"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+              <button
+                onClick={() => navigate("/")}
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full ${
                   isActive("/")
                     ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md"
                     : "text-gray-700 hover:bg-gray-100"
@@ -232,16 +231,18 @@ export function Layout({ children }: LayoutProps) {
               >
                 <Home className="h-5 w-5" />
                 Home
-              </Link>
+              </button>
             </motion.div>
 
-            {user.role === "user" && (
+            {user?.role === "user" && (
               <>
                 <motion.div whileTap={{ scale: 0.95 }}>
-                  <Link
-                    to="/apply"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                  <button
+                    onClick={() => {
+                      navigate("/apply");
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full ${
                       isActive("/apply")
                         ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md"
                         : "text-gray-700 hover:bg-gray-100"
@@ -249,14 +250,16 @@ export function Layout({ children }: LayoutProps) {
                   >
                     <FileText className="h-5 w-5" />
                     Apply
-                  </Link>
+                  </button>
                 </motion.div>
 
                 <motion.div whileTap={{ scale: 0.95 }}>
-                  <Link
-                    to="/my-applications"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                  <button
+                    onClick={() => {
+                      navigate("/my-applications");
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full ${
                       isActive("/my-applications")
                         ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md"
                         : "text-gray-700 hover:bg-gray-100"
@@ -264,14 +267,16 @@ export function Layout({ children }: LayoutProps) {
                   >
                     <Clock className="h-5 w-5" />
                     Applications
-                  </Link>
+                  </button>
                 </motion.div>
 
                 <motion.div whileTap={{ scale: 0.95 }}>
-                  <Link
-                    to="/portal"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                  <button
+                    onClick={() => {
+                      navigate("/portal");
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full ${
                       isActive("/portal")
                         ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md"
                         : "text-gray-700 hover:bg-gray-100"
@@ -279,17 +284,19 @@ export function Layout({ children }: LayoutProps) {
                   >
                     <UserCircle className="h-5 w-5" />
                     Portal
-                  </Link>
+                  </button>
                 </motion.div>
               </>
             )}
 
-            {user.role === "owner" && (
+            {user?.role === "owner" && (
               <motion.div whileTap={{ scale: 0.95 }}>
-                <Link
-                  to="/dashboard"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                <button
+                  onClick={() => {
+                    navigate("/dashboard");
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full ${
                     isActive("/dashboard")
                       ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md"
                       : "text-gray-700 hover:bg-gray-100"
@@ -297,7 +304,7 @@ export function Layout({ children }: LayoutProps) {
                 >
                   <BarChart3 className="h-5 w-5" />
                   Dashboard
-                </Link>
+                </button>
               </motion.div>
             )}
           </nav>
