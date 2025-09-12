@@ -82,7 +82,6 @@ export function useAuth() {
       };
       
       await setDoc(doc(db, 'users', result.user.uid), userData);
-      console.log('User created with role:', role); // Debug log
       
       return result;
     } catch (error: any) {

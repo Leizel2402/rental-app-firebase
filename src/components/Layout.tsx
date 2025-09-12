@@ -60,7 +60,8 @@ useEffect(() => {
                 <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-2 rounded-xl shadow-lg">
                   <Home className="h-6 w-6 text-white" />
                 </div>
-                <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                
+                <span className="text-2xl hidden sm:flex  cust-div font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                   Rent My Place
                 </span>
               </Link>
@@ -209,7 +210,7 @@ useEffect(() => {
         >
           {/* Header inside menu */}
           <div className="flex justify-between items-center p-4 border-b border-gray-200">
-            <span className="text-lg font-semibold text-gray-800">Menu</span>
+            <span className="text-lg  font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Rent My Place</span>
             <button
               onClick={() => setIsMobileMenuOpen(false)}
               className="p-2 rounded-lg hover:bg-gray-100 transition"

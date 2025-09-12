@@ -136,6 +136,7 @@ export function SearchFiltersComponent({
     };
     onFiltersChange(resetFilters);
     onSearch(resetFilters); // 👈 trigger search with reset filters
+    setShowFilters(false);
   };
 
   const handleSearch = () => {
